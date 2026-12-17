@@ -1546,7 +1546,8 @@ main { display: block; }
 /* ---- Landing sizing: tighter padding, bigger text and panels on wide screens ---- */
 @media (min-width: 62em) {
   .hero {
-    padding-block: clamp(2.5rem, 5vh, 4rem) clamp(8rem, 14vh, 10rem);   /* room for the console */
+    /* bottom padding = room for the console box (2rem offset + ~14.5rem box) */
+    padding-block: clamp(2.5rem, 5vh, 4rem) 17rem;
     gap: clamp(1.5rem, 3vw, 3rem);
   }
   .hero__eyebrow { font-size: 1.0625rem; letter-spacing: 0.12em; white-space: nowrap; }
@@ -1561,6 +1562,15 @@ main { display: block; }
   .hero__titleblock { font-size: 1rem; }
   .hero__titleblock div { padding: 0.55em 1em; }
   .hero__scroll { font-size: 1.0625rem; }
+}
+
+/* Shorter laptop screens: a 4-line console and tighter text so nothing collides */
+@media (min-width: 62em) and (max-height: 60em) {
+  .hero { padding-block: 2rem 13.5rem; }
+  .gcode-console__lines { height: calc(1.55em * 4 + 0.9em); }
+  .hero__stat-num { font-size: clamp(2rem, 3vw, 2.75rem); }
+  .hero__stats { font-size: 1.0625rem; }
+  .hero__status { margin-top: var(--space-s); }
 }
 
 /* A displayed equation inside a write-up section */
