@@ -1,0 +1,1573 @@
+/* ==========================================================================
+   Portfolio — shared stylesheet
+   --------------------------------------------------------------------------
+   1.  Design tokens (colour, type, spacing)
+   2.  Reset & base elements
+   3.  Utilities
+   4.  Layout containers
+   5.  Site header / navigation
+   6.  Hero (home)
+   7.  Home index — collapsible lines + card cards
+   8.  Project page (case study)
+   9.  Other works
+   10. About page
+   11. Footer
+   12. Page transitions & scroll reveal
+   13. Responsive adjustments
+   14. Reduced motion / print
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------
+     Colour scheme — built around the blue field, which is the one loud
+     moment on the site. Everything else is cool and quiet so it can be.
+
+       ground   a pale blue — the whole site sits on it
+       ink      near-black with blue in it, so type sits with the field
+       field    the signature: the blue behind the project row
+       accent   a brighter blue — links, hovers, categories
+
+     [PLACEHOLDER] To re-tint the whole site, change --accent and --c-field.
+     Every hover, link, category line and field colour follows from them.
+     -------------------------------------------------------------------- */
+
+  /* Ground */
+  --c-bg:            #dde8f5;   /* pale blue ground */
+  --c-rule:          #c2d3e6;   /* hairlines */
+
+  /* Ink */
+  --c-ink:           #101823;   /* near-black, blue-shifted */
+  --c-ink-soft:      #47566b;   /* body copy, taglines */
+  --c-ink-faint:     #596678;   /* captions, meta labels */
+  --c-ink-rgb:       16, 24, 35;   /* for tints of the ink */
+
+  /* Signature + accent */
+  --c-field:         #2f6bb0;   /* the blue behind the project row */
+  --accent:          #14548f;   /* a deeper blue for type and hovers */
+
+  /* Surfaces */
+  --c-placeholder:   #c2ccd9;   /* cool placeholder grey */
+  --c-on-dark:       #eef4fb;   /* type on the ink-dark surfaces */
+  --c-card:          #101823;   /* behind a card while its cover loads */
+  --card-radius:     12px;      /* filleted corners — 0 for a hard rectangle */
+
+  /* Typography — one clean sans-serif for the whole site.
+     To use a webfont instead, load it in each <head> and add it to the front
+     of this stack (see README → "Changing the typeface"). */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+               Helvetica, Arial, sans-serif;
+
+  /* Display face, used for the name on the front page. Loaded from Google
+     Fonts in index.html; the stack falls back to the UI sans if it does not
+     arrive, so nothing breaks offline. */
+  --font-display: "Space Grotesk", var(--font-sans);
+
+  /* Fluid type scale */
+  --fs-display:  clamp(2.75rem, 9vw, 8rem);
+  --fs-h1:       clamp(2.25rem, 6.5vw, 5.5rem);
+  --fs-line:   clamp(2rem, 9.5vw, 9rem);      /* index line labels, at display size */
+  --o-size:    0.72em;                        /* the O disc — cap height of the label */
+  --fs-h2:       clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h3:       clamp(1.25rem, 2.2vw, 1.75rem);
+  --fs-body:     clamp(1.125rem, 1.25vw, 1.3125rem);
+  --fs-small:    1.0625rem;
+
+  /* Spacing */
+  --space-xs:  0.5rem;
+  --space-s:   1rem;
+  --space-m:   2rem;
+  --space-l:   4rem;
+  --space-xl:  clamp(4rem, 10vw, 9rem);
+  --gutter:    clamp(1.25rem, 5vw, 5rem);   /* generous page margin */
+  --measure:   62ch;                        /* comfortable reading width */
+
+  /* Motion — kept in the 150–300ms range throughout */
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   150ms;
+  --dur-base:   220ms;
+  --dur-slow:   300ms;
+  --dur-open:   620ms;   /* the index lines opening — deliberately slower */
+
+  --work-pad:  clamp(1.75rem, 3vw, 3rem);   /* breathing room above and below the row */
+  --row-pad:   clamp(4rem, 14vw, 14rem);    /* blank space before the first card and after the last */
+  --timeline-h: 0px;                        /* measured in main.js from the real date line */
+  --row-gap:   clamp(1.75rem, 4.5vw, 4.5rem);  /* between cards, and between timeline slots */
+}
+
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0 0 1.25em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+figure { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   3. UTILITIES
+   ========================================================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--c-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+  font-size: var(--fs-small);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Small uppercase label — used for categories, "Client:", eyebrow text */
+.label {
+  margin: 0;
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+  line-height: 1.5;
+}
+
+.text-accent { color: var(--accent); }
+
+/* Underline that wipes in from the left on hover */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after { transform: scaleX(1); }
+
+
+/* ==========================================================================
+   4. LAYOUT CONTAINERS
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+}
+
+.wrap--narrow { max-width: 72rem; }
+.wrap--text   { max-width: calc(var(--measure) + var(--gutter) * 2); }
+
+main { display: block; }
+
+.section { padding-block: var(--space-xl); }
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--c-rule);
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   5. BACK LINK
+   There is no header bar. Every page other than the index carries this one
+   control, fixed in the top corner, and it is the way home.
+   ========================================================================== */
+
+.close-link {
+  position: fixed;
+  top: clamp(1rem, 2.5vw, 2rem);
+  right: var(--gutter);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  color: var(--c-ink);
+  transition: transform var(--dur-base) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+.close-link:hover {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+.close-link svg { width: 1.25rem; height: 1.25rem; }
+
+/* Text link back to the home page, above the project title */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: var(--space-m);
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.back-link:hover,
+.back-link:focus-visible { color: var(--accent); }
+.back-link__arrow { transition: transform var(--dur-fast) var(--ease); }
+.back-link:hover .back-link__arrow { transform: translateX(-0.25em); }
+
+
+/* ==========================================================================
+   6. HERO (home)
+   ========================================================================== */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;           /* keep the rows together when stacked, rather
+                                      than centring each in its own tall track */
+  align-items: center;
+  justify-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  padding-block: var(--space-xl);
+}
+
+/* Wide enough for the drawing to sit beside the name rather than under it */
+@media (min-width: 62em) {
+  .hero {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    /* the name drops a size so it still holds one line in half the width */
+    --fs-display: clamp(3rem, 5.3vw, 5.5rem);
+  }
+}
+
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero__text,
+.hero__art { position: relative; z-index: 1; }
+.hero__text { max-width: 100%; }
+
+/* Blueprint grid: fine 20px lines with a heavier line every 100px, fading out
+   towards the edges so it reads as a sheet behind the name, not a cage. */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right,  var(--c-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-rule) 1px, transparent 1px),
+    linear-gradient(to right,  rgba(var(--c-ink-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--c-ink-rgb), 0.05) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
+          mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* Crosshair — positioned by main.js through --x / --y */
+.hero__crosshair {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+  --x: 50%;
+  --y: 50%;
+}
+.hero__crosshair.is-active { opacity: 1; }
+.hero__crosshair-x,
+.hero__crosshair-y {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0.35;
+}
+.hero__crosshair-x { left: 0; right: 0; top: var(--y); height: 1px; }
+.hero__crosshair-y { top: 0; bottom: 0; left: var(--x); width: 1px; }
+.hero__readout {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(12px, 10px);
+  padding: 0.2em 0.5em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--accent);
+  background: rgba(221, 232, 245, 0.85);    /* --c-bg, so it reads over the grid */
+  border: 1px solid var(--c-rule);
+  border-radius: 4px;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-s);
+  font-size: var(--fs-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+
+/* The cycling word in the tagline */
+.hero__cycle {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.hero__cycle.is-out { opacity: 0; transform: translateY(0.3em); }
+
+/* Three headline results under the tagline */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s) clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: var(--space-m);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--c-ink-soft);
+}
+.hero__stats li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 13em;
+  line-height: 1.4;
+}
+.hero__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--c-ink);
+}
+@media (min-width: 62em) {
+  .hero__text { text-align: left; justify-self: start; }
+  .hero__stats { justify-content: flex-start; }
+  .hero__stats li { align-items: flex-start; text-align: left; }
+}
+
+.hero__art {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  container-type: inline-size;      /* lets the drawing size against the column (cqw) */
+}
+.hero__art-frame { position: relative; }
+
+.hero__art img {
+  display: block;
+  width: auto;
+  max-width: 100cqw;                /* a definite width, so wide drawings fill the column */
+  height: auto;
+  /* shown whole — a drawing must never be cropped the way a photo can be */
+  max-height: 58vh;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 62em) {
+  .hero__art img { max-height: calc(100vh - 12rem); max-height: calc(100svh - 12rem); }
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+@media (min-width: 62em) { .hero__name { white-space: nowrap; } }   /* keep the name on one line beside the drawing */
+
+.hero__tagline {
+  margin-top: var(--space-m);
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+  line-height: 1.6;
+  color: var(--c-ink-soft);
+}
+
+
+/* ==========================================================================
+   7. HOME INDEX — collapsible lines + card cards
+   Three lines (About / Portfolio / Contact), each closed until clicked.
+   The Portfolio line opens onto a blue field holding two stacked blocks:
+   the wordmark, and below it the horizontally scrolling row of cards.
+   ========================================================================== */
+
+/* ---------- The three lines ---------- */
+
+.lines {
+  border-top: 1px solid var(--c-rule);
+}
+
+.line {
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.line__heading { margin: 0; }
+
+.line__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  width: 100%;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) var(--gutter);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* after the `font` shorthand above, which would otherwise reset it */
+  font-size: var(--fs-line);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease),
+              background-color var(--dur-base) var(--ease);
+}
+
+.line__toggle:hover { color: var(--accent); }
+.line__toggle:focus-visible { outline-offset: -4px; }
+
+.line__label {
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Plus that becomes a minus when the line opens */
+.line__indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.35em;
+  height: 0.35em;
+}
+.line__indicator::before,
+.line__indicator::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.03em;
+  margin-top: -0.015em;
+  background: currentColor;
+  transition: transform var(--dur-open) var(--ease);
+}
+.line__indicator::after { transform: rotate(90deg); }
+.line.is-open .line__indicator::after { transform: rotate(90deg) scaleX(0); }
+
+/* Panels are open by default; main.js closes them and takes over from there,
+   so with JS off nothing is trapped behind a button that cannot work. */
+.line__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+/* The transition is only switched on one frame after main.js has closed the
+   panels, so the initial collapse is instant instead of animating shut in
+   front of the visitor on every page load. */
+.accordion-ready .line__panel {
+  transition: grid-template-rows var(--dur-open) var(--ease);
+}
+.line__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* The panel opens on .is-revealed, not .is-open, so the Portfolio line can
+   run its sequence: the O opens first, the page scrolls, then the cards. */
+.accordion-on .line:not(.is-revealed) .line__panel { grid-template-rows: 0fr; }
+
+.line__body {
+  padding: 0 var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.line__body .contact-list { justify-items: center; }
+
+.line__lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.8;
+}
+
+/* ---------- The blue field inside the Portfolio line ---------- */
+
+.work {
+  background: var(--c-field);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Fills what is left of the screen below the line's label, rather than a
+     whole viewport — the label sits above it, so a full 100svh would hang off
+     the bottom and clip the cards. --line-head-h is measured in main.js; the
+     0px fallback just means a full screen if the script never runs. */
+  min-height: calc(100vh - var(--line-head-h, 0px));
+  min-height: calc(100svh - var(--line-head-h, 0px));
+  padding-block: var(--work-pad);
+}
+
+/* ---------- The O in PORTFOLIO, which is also the scroll indicator ----------
+   Closed, the track and the handle are the same size, so the pair reads as one
+   solid disc standing in for the letter. Open, the track widens and the disc
+   becomes the handle sliding inside it. Sized in em so it scales with the
+   label, and exactly as tall as the capitals beside it. */
+
+.line__o {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;      /* an empty inline-block sits on the baseline,
+                                    so its top lands at cap height */
+  width: var(--o-size);
+  height: var(--o-size);
+  border-radius: 999px;
+  background: transparent;       /* closed, only the gear shows — it is the letter */
+}
+
+/* Only animate once main.js has set the initial state (see .accordion-ready) */
+.accordion-ready .line__o {
+  transition: width var(--dur-open) var(--ease),
+              background-color var(--dur-open) var(--ease);
+}
+
+.line.is-open .line__o {
+  width: 4em;
+  background: rgba(20, 84, 143, 0.16);  /* the track fades in as it grows */
+}
+
+/* Below roughly 416px the full-length track would push PORTFOLIO past the
+   screen edge, so it runs shorter there. */
+@media (max-width: 26em) {
+  .line.is-open .line__o { width: 2.8em; }
+}
+
+.line__o-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--o-size);
+  will-change: transform;
+}
+
+/* The gear stands in for the letter O and rolls as it travels — main.js turns
+   it by the distance it has covered, so the teeth track the movement. */
+.line__gear {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: currentColor;           /* follows the label, including the hover accent */
+  will-change: transform;
+}
+
+/* ---------- The scrolling row ---------- */
+
+
+/* The scroll container holds the cards AND the date line, so the two move
+   together and a year stays under its card. */
+.row-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 1.5rem;           /* room for the hover scale, which is clipped otherwise */
+  scrollbar-width: none;           /* hidden scrollbar — the O is the cue */
+  -ms-overflow-style: none;
+}
+.row-scroll::-webkit-scrollbar { display: none; }
+.row-scroll:focus-visible { outline-offset: -4px; }
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  width: max-content;              /* so the row sizes to its cards, not the viewport */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-row::-webkit-scrollbar { display: none; }
+
+.card-row:focus-visible { outline-offset: -4px; }
+
+/* ---------- The date line under the cards ----------
+   One slot per card, same width and gap, so a year always sits under the card
+   it belongs to. Drawn light rather than in ink: dark navy on the blue field
+   only reaches about 3:1 and read as an afterthought under cards this bold.
+   Each year is a pill straddling the rule, which picks up the shape language
+   of the O's track. */
+
+.timeline {
+  --stem: clamp(0.875rem, 2vh, 1.5rem);
+  display: flex;
+  gap: var(--row-gap);             /* identical to the cards, so slots line up */
+  width: max-content;
+  margin: var(--stem) var(--row-pad) 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+
+/* The rule runs between the first and last markers, not the full row — inset
+   by half a slot at each end, which is exactly where those pills are centred. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--card-w, 20rem) / 2);
+  right: calc(var(--card-w, 20rem) / 2);
+  height: 2px;
+  background: rgba(238, 244, 251, 0.55);
+}
+
+.timeline__slot {
+  position: relative;
+  flex: 0 0 var(--card-w, 20rem);  /* same width as a card — set in main.js */
+  min-height: clamp(2.5rem, 5vh, 3.5rem);
+  text-align: center;
+}
+
+/* a stem ties a dated card to its marker */
+.timeline__slot--marked::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--stem));
+  left: 50%;
+  width: 2px;
+  height: var(--stem);
+  margin-left: -1px;
+  background: rgba(238, 244, 251, 0.55);
+}
+
+.timeline__year {
+  display: inline-block;
+  /* pulled up so the pill straddles the rule and interrupts it */
+  margin-top: -0.95em;
+  padding: 0.34em 0.95em;
+  border-radius: 999px;
+  background: var(--c-on-dark);
+  color: var(--c-ink);
+  font-size: clamp(1rem, 1.7vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+
+/* ---------- A single card ---------- */
+
+.card {
+  /* The sizing lives here, on the flex item itself. With it on the <a> inside,
+     the item got an intrinsic width a few px narrower and the link overflowed
+     it — enough to push each card off its timeline slot, compounding along
+     the row. */
+  flex: 0 0 auto;
+  width: max(14rem, min(84vw, 42rem, calc((100vh - var(--line-head-h, 0px) - 2 * var(--work-pad) - var(--timeline-h) - 3rem) * 3 / 2)));
+  width: max(14rem, min(84vw, 42rem, calc((100svh - var(--line-head-h, 0px) - 2 * var(--work-pad) - var(--timeline-h) - 3rem) * 3 / 2)));
+}
+
+/* Blank space at each end of the row, so the first card is not jammed against
+   the edge and you can scroll a little past the last one. Set as margins on
+   the end cards rather than padding on the row: a flex scroll container's
+   trailing padding is not reliably counted in its scroll width, whereas an
+   item's margin always is, and margins do not interact with `gap`. */
+.card:first-child { margin-inline-start: var(--row-pad); }
+.card:last-child  { margin-inline-end: var(--row-pad); }
+
+/* Cards start low and faded, and come up once the panel is revealed. Hidden
+   only under .accordion-on, which main.js adds — so if the script never runs,
+   nothing is left invisible. */
+.accordion-on .card {
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
+.accordion-ready .card {
+  transition: opacity 560ms var(--ease),
+              transform 560ms var(--ease);
+}
+
+.accordion-on .line.is-populated .card {
+  opacity: 1;
+  transform: none;
+}
+
+/* Each card follows the one before it */
+.line.is-populated .card:nth-child(2) { transition-delay: 70ms; }
+.line.is-populated .card:nth-child(3) { transition-delay: 140ms; }
+.line.is-populated .card:nth-child(4) { transition-delay: 210ms; }
+.line.is-populated .card:nth-child(5) { transition-delay: 280ms; }
+.line.is-populated .card:nth-child(6) { transition-delay: 350ms; }
+.line.is-populated .card:nth-child(7) { transition-delay: 420ms; }
+.line.is-populated .card:nth-child(8) { transition-delay: 490ms; }
+
+/* Snapping is nice when swiping, but it fights the hover-scan on a mouse,
+   so it is limited to touch pointers. */
+@media (pointer: coarse) {
+  .card-row { scroll-snap-type: x proximity; }
+  .card { scroll-snap-align: center; }
+}
+
+.card__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;                   /* the classic photo ratio */
+  container-type: inline-size;           /* so the title can size off the card */
+  border-radius: var(--card-radius);
+  overflow: hidden;                      /* clips the image to the card */
+  background: var(--c-card);
+  transition: transform var(--dur-base) var(--ease),
+              box-shadow var(--dur-base) var(--ease),
+              opacity var(--dur-base) var(--ease);
+}
+
+/* With one card raised, the rest step back — the contrast does more for the
+   highlight than the scale alone. Keyboard focus gets the same treatment. */
+.card-row:hover .card__link:not(:hover),
+.card-row:has(.card__link:focus-visible) .card__link:not(:focus-visible) {
+  opacity: 0.42;
+}
+
+.card__link:hover,
+.card__link:focus-visible {
+  transform: scale(1.07);
+  /* a light ring plus a drop shadow, so the card lifts off the field */
+  box-shadow: 0 0 0 3px var(--c-on-dark),
+              0 1.25rem 2.75rem rgba(var(--c-ink-rgb), 0.4);
+  z-index: 2;                            /* over its neighbours while raised */
+}
+
+
+/* Dark gradient behind the title — transparent at the top, weighted at the
+   bottom, so white type stays legible over any crop */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+              rgba(var(--c-ink-rgb), 0) 45%,
+              rgba(var(--c-ink-rgb), 0.15) 62%,
+              rgba(var(--c-ink-rgb), 0.8) 100%);
+  pointer-events: none;
+}
+
+/* One clean placeholder per card, cropped to fill by object-fit only — no
+   scaling, so the dimension label reads once instead of tiling. */
+.card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) sepia(0.35) hue-rotate(170deg) saturate(0.75) contrast(1.04);
+  transition: transform var(--dur-slow) var(--ease),
+              filter var(--dur-slow) var(--ease);
+}
+
+/* the cover comes fully to life — desaturated at rest, true colour on hover */
+.card__link:hover .card__img,
+.card__link:focus-visible .card__img {
+  transform: scale(1.04);
+  filter: grayscale(0) sepia(0) contrast(1.03) brightness(1.04);
+}
+
+.card__title {
+  position: absolute;
+  z-index: 1;                            /* above the gradient */
+  left: 0;
+  right: 0;
+  bottom: clamp(0.875rem, 4cqw, 1.5rem);
+  padding-inline: clamp(1rem, 6cqw, 2rem);
+  color: var(--c-on-dark);
+  /* Sized off the card's own width (cqw), not the viewport, so it stays in
+     proportion to the card whatever the screen does. */
+  font-size: clamp(0.875rem, 3.6cqw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   8. PROJECT PAGE (case study)
+   ========================================================================== */
+
+.project-header {
+  padding-block: clamp(5rem, 12vh, 9rem) var(--space-l);
+}
+
+.project-title {
+  font-size: var(--fs-h1);
+  max-width: 16ch;
+}
+
+.project-category {
+  margin-top: var(--space-s);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+}
+
+.project-meta {
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--c-rule);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+}
+
+.project-meta__item dt {
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+.project-meta__item dd {
+  margin: 0.5rem 0 0;
+  font-size: var(--fs-body);
+}
+
+.project-intro {
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  line-height: 1.7;
+}
+
+/* Full-bleed image — runs edge to edge of the viewport */
+.media-full {
+  width: 100%;
+  margin-block: var(--space-xl);
+  background: var(--c-placeholder);
+}
+.media-full img { width: 100%; }
+
+/* Slightly inset image stack */
+.media-stack {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: var(--space-xl);
+}
+/* The loading tint sits on the image itself, not the figure, so a shorter
+   image beside a taller one never shows a grey band under it. Line drawings
+   (transparent PNGs) get no tint. */
+.media-stack { align-items: start; }
+.media-stack img,
+.media-stack video { width: 100%; background: var(--c-placeholder); }
+.media-stack img[src$=".png"] { background: none; }
+.media-stack video { display: block; width: 100%; height: auto; }
+
+/* Short written section between images on a project page */
+.project-text {
+  margin-bottom: var(--space-xl);
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);   /* same size as the intro */
+  line-height: 1.7;
+}
+.project-text h2 {
+  margin: 0 0 1rem;
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+
+/* Skills sit straight under the intro; give them room from it */
+.project-intro + .project-text { margin-top: var(--space-m); }
+
+/* Hard / soft skills lists on a project page */
+.skills {
+  display: grid;
+  gap: var(--space-m);
+}
+.skills__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1em;
+}
+.skills__list {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;                      /* the global ul reset removes bullets */
+}
+.skills__list li + li { margin-top: 0.35em; }
+@media (min-width: 40em) {
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.media-caption {
+  margin-top: 0.75rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  color: var(--c-ink-faint);
+}
+
+
+/* ==========================================================================
+   9. OTHER WORKS
+   ========================================================================== */
+
+.other-works {
+  border-top: 1px solid var(--c-rule);
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.other-works__heading {
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+  margin-bottom: var(--space-m);
+}
+
+.other-works__item + .other-works__item { border-top: 1px solid var(--c-rule); }
+
+.other-works__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  transition: color var(--dur-base) var(--ease),
+              padding-inline var(--dur-base) var(--ease);
+}
+.other-works__link:hover,
+.other-works__link:focus-visible {
+  color: var(--accent);
+  padding-inline: 0.75rem 0;
+}
+
+.other-works__title {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.other-works__category {
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+
+
+/* ==========================================================================
+   10. ABOUT PAGE
+   ========================================================================== */
+
+.about {
+  padding-block: clamp(5rem, 12vh, 9rem) var(--space-xl);
+}
+
+.about__heading {
+  font-size: var(--fs-h1);
+  margin-bottom: var(--space-l);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+.about__bio {
+  max-width: var(--measure);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.8;
+}
+
+.about__contact-heading { margin-bottom: var(--space-m); }
+
+.contact-list { display: grid; gap: 0.75rem; }
+
+.contact-list dt {
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+.contact-list dd { margin: 0 0 var(--space-s); }
+.contact-list dd:last-child { margin-bottom: 0; }
+
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--c-rule);
+  padding-block: var(--space-m);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  font-size: var(--fs-small);
+  color: var(--c-ink-faint);
+}
+
+.page-home .site-footer__inner {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+.site-footer__links a { transition: color var(--dur-fast) var(--ease); }
+.site-footer__links a:hover { color: var(--c-ink); }
+
+
+/* ==========================================================================
+   12. PAGE TRANSITIONS & SCROLL REVEAL
+   Both effects degrade safely: the page fade is a pure CSS animation, and the
+   scroll reveal only hides anything once main.js has added .reveal-on to <html>.
+   With JS off (or broken) every page still renders in full.
+   ========================================================================== */
+
+/* Fade the page in on arrival — a CSS animation, so it runs even if main.js
+   never loads (a JS-dependent fade risks leaving the page stuck invisible) */
+.js .page-fade {
+  animation: page-in var(--dur-slow) var(--ease) both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Fade out on internal navigation — added by js/main.js just before it leaves */
+.js .page-fade.is-leaving {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-base) var(--ease),
+              transform var(--dur-base) var(--ease);
+}
+
+/* ---------- Front page intro ----------
+   The index lines and the scroll cue wait offstage while the page holds on the
+   name. Hidden only under .intro-on, which main.js adds and then removes, so
+   nothing is ever left invisible if the script does not run. */
+
+.intro-on .lines .line {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+
+.intro-ready .lines .line {
+  transition: opacity 620ms var(--ease),
+              transform 620ms var(--ease);
+}
+
+.intro-on .lines .line.is-entered {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* Gentle reveal for project cards / image blocks as they enter the viewport.
+   The hidden state is scoped to .reveal-on, which main.js adds immediately
+   before it starts observing — so nothing is ever hidden without something
+   there to un-hide it. */
+.reveal-on .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease),
+              transform var(--dur-slow) var(--ease);
+}
+.reveal-on .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ==========================================================================
+   13. RESPONSIVE
+   ========================================================================== */
+
+@media (min-width: 40em) {         /* ~640px — tablet */
+  .project-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56em) {         /* ~900px — small desktop */
+  .project-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .media-stack--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* ==========================================================================
+   14. REDUCED MOTION / PRINT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .accordion-on .card { opacity: 1; transform: none; }
+  .intro-on .lines .line { opacity: 1; transform: none; }
+  .line .card { transition-delay: 0ms !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .page-fade,
+  .reveal-on .reveal { opacity: 1; transform: none; animation: none; }
+}
+
+@media print {
+  .close-link { display: none; }
+  body { color: #000; }
+}
+
+
+/* ==========================================================================
+   6b. HERO EXTRAS — rulers, callouts, status, title block, IK leg
+   ========================================================================== */
+
+
+/* Rulers along the top and left edges: a tick every 10px, a long one every 100px */
+.hero__ruler {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.hero__ruler--top {
+  top: 0; left: 0; right: 0;
+  height: 14px;
+  background:
+    linear-gradient(to right, var(--c-ink-faint) 1px, transparent 1px) 0 0 / 100px 14px repeat-x,
+    linear-gradient(to right, var(--c-ink-faint) 1px, transparent 1px) 0 0 / 10px 6px repeat-x;
+}
+.hero__ruler--left {
+  top: 0; bottom: 0; left: 0;
+  width: 14px;
+  background:
+    linear-gradient(to bottom, var(--c-ink-faint) 1px, transparent 1px) 0 0 / 14px 100px repeat-y,
+    linear-gradient(to bottom, var(--c-ink-faint) 1px, transparent 1px) 0 0 / 6px 10px repeat-y;
+}
+
+/* "Open to internships" chip with a pulsing dot */
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: var(--space-m);
+  padding: 0.55em 1em;
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--c-ink);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--c-rule);
+  border-radius: 999px;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.hero__status:hover,
+.hero__status:focus-visible { border-color: var(--accent); color: var(--accent); }
+.hero__status-dot {
+  position: relative;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #1f9d55;
+}
+.hero__status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1f9d55;
+  animation: status-pulse 2s var(--ease) infinite;
+}
+@keyframes status-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+
+/* Engineering callouts on the drawing — wide screens only */
+.callouts { display: none; }
+@media (min-width: 62em) {
+  .callouts {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+.callouts__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.callouts__lines line {
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: callout-fade 500ms var(--ease) forwards;
+  animation-delay: calc(700ms + var(--i) * 250ms);
+}
+.callout__dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--c-bg);
+  opacity: 0;
+  animation: callout-fade 300ms var(--ease) forwards;
+  animation-delay: calc(600ms + var(--i) * 250ms);
+}
+.callout__label {
+  position: absolute;
+  transform: translateY(-50%);
+  padding: 0.25em 0.6em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--accent);
+  background: rgba(221, 232, 245, 0.9);
+  border: 1px solid var(--c-rule);
+  border-radius: 4px;
+  opacity: 0;
+  animation: callout-fade 400ms var(--ease) forwards;
+  animation-delay: calc(1100ms + var(--i) * 250ms);
+}
+.callout__label--end { transform: translate(-100%, -50%); }
+@keyframes callout-fade { to { opacity: 1; } }
+
+/* Title block, bottom right — wide screens only */
+.hero__titleblock {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: var(--space-m);
+  margin: 0;
+  grid-template-columns: repeat(2, auto);
+  border: 1px solid var(--c-ink-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  text-align: left;
+  background: rgba(221, 232, 245, 0.85);
+}
+.hero__titleblock div {
+  padding: 0.4em 0.8em;
+  border: 0.5px solid var(--c-ink-faint);
+}
+.hero__titleblock dt {
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+.hero__titleblock dd { margin: 0.15em 0 0; color: var(--c-ink); }
+@media (min-width: 62em) { .hero__titleblock { display: grid; } }
+
+/* "See the work" cue */
+.hero__scroll {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: var(--space-m);
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--fs-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.hero__scroll svg { width: 1.1rem; height: 1.1rem; animation: scroll-nudge 1.8s var(--ease) infinite; }
+.hero__scroll:hover,
+.hero__scroll:focus-visible { color: var(--accent); }
+@keyframes scroll-nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll svg,
+  .hero__status-dot::after { animation: none; }
+  .callouts__lines line,
+  .callout__dot,
+  .callout__label { animation: none; opacity: 1; }
+}
+
+/* Inverse-kinematics leg — drawn in blueprint line style behind the content.
+   Wide screens only; main.js sizes it to the hero and moves the joints. */
+.ik-leg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+@media (min-width: 62em) { .ik-leg.is-ready { display: block; } }
+.ik-leg__outline { stroke: var(--c-ink); stroke-opacity: 0.55; stroke-width: 30; stroke-linecap: round; }
+.ik-leg__fill    { stroke: var(--c-bg);  stroke-width: 27.5; stroke-linecap: round; }
+.ik-leg__centre  { stroke: var(--accent); stroke-opacity: 0.6; stroke-width: 1; stroke-dasharray: 16 4 2 4; }
+.ik-leg__joint   { fill: var(--c-bg); stroke: var(--c-ink); stroke-opacity: 0.7; stroke-width: 1.4; }
+.ik-leg__foot    { stroke-width: 1.6; }
+.ik-leg__pin     { fill: none; stroke: var(--c-ink); stroke-opacity: 0.7; stroke-width: 1.2; }
+.ik-leg__arc     { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.ik-leg__trail   { fill: none; stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 4; }
+.ik-leg__label,
+.ik-leg__hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  fill: var(--accent);
+}
+.ik-leg__hint { font-size: 13px; letter-spacing: 0.14em; fill: var(--c-ink-faint); }
+
+/* CNC toolpath plotter — canvas trail plus a G-code console, wide screens only */
+.toolpath {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gcode-console {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  bottom: var(--space-m);
+  width: 23rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--c-ink-soft);
+  background: rgba(221, 232, 245, 0.88);
+  border: 1px solid var(--c-ink-faint);
+  text-align: left;
+}
+@media (min-width: 62em) {
+  .toolpath.is-ready { display: block; }
+  .gcode-console.is-ready { display: block; }
+}
+.gcode-console__head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35em 0.8em;
+  border-bottom: 1px solid var(--c-ink-faint);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-faint);
+}
+.gcode-console__state { color: var(--accent); }
+.gcode-console__state.is-run { color: #1f9d55; }
+.gcode-console__lines {
+  height: calc(1.55em * 6 + 0.9em);
+  padding: 0.45em 0.8em;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+}
+.gcode-console__lines li { white-space: nowrap; }
+.gcode-console__lines li::before { content: ">>> "; color: var(--c-ink-faint); }
+.gcode-console__lines li:last-child { color: var(--accent); }
+.gcode-console__lines .is-note { color: var(--c-ink-faint); }
+
+/* Warping grid — replaces the static .hero__grid while it runs */
+.warp-grid {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 45%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 45%, transparent 100%);
+}
+.hero.has-warp .warp-grid { display: block; }
+.hero.has-warp .hero__grid { display: none; }
+
+/* CNC plot of the robot drawing — two canvases laid exactly over the image */
+.plot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero__art img { transition: opacity 900ms var(--ease); }
+.hero.is-plotting .hero__art img { opacity: 0; }
+/* Hidden from first paint while the plot is about to start. If the script
+   never gets going, it shows anyway after a few seconds. */
+.js .hero.plot-pending .hero__art img { opacity: 0; animation: plot-fallback 0s 4s forwards; }
+.js .hero.plot-pending .callouts { display: none; }
+@keyframes plot-fallback { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero.plot-pending .hero__art img { opacity: 1; animation: none; }
+}
+.plot--ink { transition: opacity 900ms var(--ease); }
+.hero.plot-done .plot--ink { opacity: 0; }
+/* the callouts wait until the drawing is finished, then animate in */
+.hero.is-plotting .callouts { display: none; }
+.gcode-console__head { align-items: center; gap: 0.8em; }
+.gcode-console__state { margin-left: auto; }
+.gcode-console__rerun {
+  padding: 0.1em 0.6em;
+  font: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.gcode-console__rerun:hover,
+.gcode-console__rerun:focus-visible { color: var(--c-bg); background: var(--accent); }
+
+/* ---- Landing sizing: tighter padding, bigger text and panels on wide screens ---- */
+@media (min-width: 62em) {
+  .hero {
+    padding-block: clamp(2.5rem, 5vh, 4rem) clamp(8rem, 14vh, 10rem);   /* room for the console */
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .hero__eyebrow { font-size: 1.0625rem; letter-spacing: 0.12em; white-space: nowrap; }
+  .hero__tagline { font-size: clamp(1.25rem, 1.8vw, 1.75rem); }
+  .hero__stats { font-size: 1.125rem; gap: var(--space-s) clamp(1.5rem, 3vw, 3rem); }
+  .hero__stats li { max-width: 15em; }
+  .hero__stat-num { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+  .hero__status { font-size: 1.125rem; padding: 0.65em 1.2em; }
+  .callout__label { font-size: 1rem; }
+
+  .gcode-console { width: 30rem; font-size: 1rem; }
+  .hero__titleblock { font-size: 1rem; }
+  .hero__titleblock div { padding: 0.55em 1em; }
+  .hero__scroll { font-size: 1.0625rem; }
+}
+
+/* A displayed equation inside a write-up section */
+.project-eq {
+  margin: 0.5em 0 1.25em;
+  padding: 0.6em 1em;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.45);
+}
+.project-eq code { font-size: 1em; color: var(--c-ink); }

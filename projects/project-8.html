@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Robotic Dog V2 — Aryan Pandey</title>
+<meta name="description" content="A lighter, stronger second quadruped with carbon-fibre legs, 25 kg·cm servos and a new sinusoidal gait — Aryan Pandey.">
+
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+<!-- Back to the index. The header bar is gone, so this is the way home. -->
+<a class="close-link" href="../index.html" aria-label="Back to the index">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 4 L20 20 M20 4 L4 20"/>
+  </svg>
+</a>
+
+<div class="page-fade">
+<main id="main">
+
+  <article>
+    <header class="project-header wrap">
+      <a class="back-link" href="../index.html">
+        <span class="back-link__arrow" aria-hidden="true">&larr;</span> Home
+      </a>
+      <h1 class="project-title">Robotic Dog V2</h1>
+      <p class="project-category">Legged Robotics</p>
+
+      <dl class="project-meta">
+        <div class="project-meta__item">
+          <dt>Context</dt>
+          <dd>Personal project</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Role</dt>
+          <dd>Design, build + programming</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="wrap">
+      <p class="project-intro">
+        Robotic Dog V2 is a side project I built three months after
+        <a class="link-underline" href="project-7.html">V1</a>, to take what I
+        learned from it further. V1&rsquo;s testing showed it tipped easily,
+        slipped, and was too heavy for its servos. V2 answers each of those:
+        carbon-fibre legs and a new joint geometry make it light and nimble,
+        25&nbsp;kg&middot;cm servos give every joint more torque, and rubber grip
+        pads let the feet actually hold it up. The frame weighs 700&nbsp;g
+        without electronics.
+      </p>
+
+      <section class="project-text">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3 class="skills__heading">Hard skills</h3>
+            <ul class="skills__list">
+            <li>CAD of a new leg and joint geometry</li>
+            <li>Using carbon fibre in structural parts</li>
+            <li>Designing a sinusoidal walking gait</li>
+            <li>Rewriting inverse kinematics for new geometry</li>
+            <li>Tolerancing to reduce joint slack</li>
+            <li>Designing to a weight target</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="skills__heading">Soft skills</h3>
+            <ul class="skills__list">
+            <li>Self-directed learning: a side project to go deeper than the course</li>
+            <li>Learning from failure: turning V1&rsquo;s test results into V2&rsquo;s goals</li>
+            <li>Persistence: a full rewrite of the code for the new legs</li>
+            <li>Critical evaluation: being clear about what still limits it</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog2-cad.jpg" alt="CAD view of Robotic Dog V2: a flat chassis with four long, thin legs and rubber-padded feet" width="1038" height="890">
+          <figcaption class="media-caption">V2 in CAD.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog2-leg-rig.jpg" alt="A single V2 leg mounted on a vertical test stand with its servos wired up" width="2400" height="1800">
+          <figcaption class="media-caption">One leg on the test stand.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>What changed from V1</h2>
+        <ul class="skills__list">
+          <li><strong>Legs.</strong> Carbon-fibre legs and a completely new joint geometry, to keep the robot light and nimble.</li>
+          <li><strong>Servos.</strong> Stronger 25&nbsp;kg&middot;cm servos.</li>
+          <li><strong>Feet.</strong> 3D-printed PLA with a rubber pad on the bottom, so the legs grip instead of slipping.</li>
+          <li><strong>Weight.</strong> 700&nbsp;g without electronics.</li>
+          <li><strong>Electronics.</strong> Mostly carried over from V1.</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog2-leg-floor.jpg" alt="A V2 leg laid on a wooden floor: black printed brackets, servos and carbon-fibre rods" width="1800" height="2400">
+          <figcaption class="media-caption">A finished leg, with its carbon-fibre rods.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog2-leg-rig-2.jpg" alt="The V2 leg on its test stand, seen from the side" width="1800" height="2400">
+          <figcaption class="media-caption">Testing a leg before building the full robot.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>A new gait</h2>
+        <p>
+          I refined the gait into a sinusoidal pattern, so each leg moves a
+          shorter distance along a smoother curve. Because the leg geometry
+          was completely different from V1, the inverse kinematics and the
+          rest of the code were a full rewrite.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <video src="../videos/dog2-leg-gait.mp4" poster="../images/dog2-leg-gait-poster.jpg" width="720" height="1280"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of a V2 leg on the test stand running through its gait"></video>
+          <figcaption class="media-caption">A leg running the new gait on the test stand.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/dog2-leg-gait-2.mp4" poster="../images/dog2-leg-gait-2-poster.jpg" width="720" height="1280"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Close-up video of the V2 leg stepping on the test stand"></video>
+          <figcaption class="media-caption">The smoother, shorter step up close.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Testing</h2>
+        <p>
+          The joints were shaky because of slack inside the servos. I tightened
+          the tolerances on the other parts to take up as much of it as I
+          could, but servo slack stayed the main thing holding the gait back.
+        </p>
+      </section>
+
+      <section class="project-text">
+        <h2>Next</h2>
+        <p>
+          V2 is finished. A possible next step is a robot that walks on two
+          legs.
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <!-- OTHER WORKS — every project except this one -->
+  <section class="other-works">
+    <div class="wrap">
+      <h2 class="other-works__heading">Other works</h2>
+      <ul>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-3.html">
+            <span class="other-works__title">VEX Robotics Competition — Over Under</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-5.html">
+            <span class="other-works__title">FPV Drone</span>
+            <span class="other-works__category">Airframe + Electronics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-4.html">
+            <span class="other-works__title">VEX Robotics Competition — High Stakes</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-2.html">
+            <span class="other-works__title">FIRST Robotics Competition</span>
+            <span class="other-works__category">Mechanical Design + Fabrication</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-7.html">
+            <span class="other-works__title">Robotic Dog V1</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-9.html">
+            <span class="other-works__title">TechTrike</span>
+            <span class="other-works__category">Vehicle Design</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-1.html">
+            <span class="other-works__title">CNC Conversion</span>
+            <span class="other-works__category">Machining + Motion Control</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-6.html">
+            <span class="other-works__title">Inverted Pendulum</span>
+            <span class="other-works__category">Controls + Embedded</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span data-year>2025</span> Aryan Pandey</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="../index.html">Index</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

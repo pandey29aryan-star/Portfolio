@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>CNC Conversion — Aryan Pandey</title>
+<meta name="description" content="Converting an old 3D printer into a working CNC router — Aryan Pandey.">
+
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+<!-- Back to the index. The header bar is gone, so this is the way home. -->
+<a class="close-link" href="../index.html" aria-label="Back to the index">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 4 L20 20 M20 4 L4 20"/>
+  </svg>
+</a>
+
+<div class="page-fade">
+<main id="main">
+
+  <article>
+    <header class="project-header wrap">
+      <a class="back-link" href="../index.html">
+        <span class="back-link__arrow" aria-hidden="true">&larr;</span> Home
+      </a>
+      <h1 class="project-title">CNC Conversion</h1>
+      <p class="project-category">Machining + Motion Control</p>
+
+      <dl class="project-meta">
+        <div class="project-meta__item">
+          <dt>Context</dt>
+          <dd>School engineering course</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Role</dt>
+          <dd>Conversion, electronics + testing</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="wrap">
+      <p class="project-intro">
+        I turned a ten-year-old Flashforge 3D printer, with a broken extruder
+        and its electronics missing, into a working CNC router. I kept its
+        sturdy enclosed frame, belt-and-rod gantry and stepper motors, replaced
+        the electronics with an Arduino running GRBL, mounted a spindle where
+        the print head used to be, and took it from first wiring through to
+        cutting wood.
+      </p>
+
+      <section class="project-text">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3 class="skills__heading">Hard skills</h3>
+            <ul class="skills__list">
+            <li>Stepper motor wiring and driver setup (DRV8825, CNC Shield V3)</li>
+            <li>Setting driver current limits with a multimeter</li>
+            <li>Configuring GRBL and microstepping</li>
+            <li>CAM in Fusion 360: setups, work coordinates, 2D contours, simulation</li>
+            <li>Running jobs in Universal G-Code Sender</li>
+            <li>Spindle control with PWM through a MOSFET module</li>
+            <li>Metalwork and 3D printing for mounts and enclosures</li>
+            <li>Machine safety: emergency stop, enclosure, air cuts</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="skills__heading">Soft skills</h3>
+            <ul class="skills__list">
+            <li>Problem solving: diagnosing faults on an undocumented old machine</li>
+            <li>Persistence: working through repeated overheating and failed cuts</li>
+            <li>Resourcefulness: reusing a broken printer instead of buying new</li>
+            <li>Safety awareness: planning for risks before the first cut</li>
+            <li>Self-reflection: documenting every fault and what fixed it</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <figure class="media-full reveal">
+      <img src="../images/cnc-finished.jpg" alt="The finished CNC machine in its white enclosure, with the spindle on the gantry and a red emergency stop on the front" width="2400" height="1800">
+    </figure>
+
+    <div class="wrap">
+      <section class="project-text">
+        <h2>The base machine</h2>
+        <p>
+          The printer was chosen for its sturdy, enclosed frame. X and Y run on
+          belts and rods, Z on a threaded rod, and three NEMA&nbsp;23 steppers
+          drive the axes. The workspace turned out to be 180 &times; 135&nbsp;mm,
+          not the 180 &times; 260&nbsp;mm I first assumed.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-machine.jpg" alt="The original Flashforge printer frame on a red workshop trolley, before conversion" width="2400" height="1800">
+          <figcaption class="media-caption">The printer before conversion.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-gantry.jpg" alt="Inside the printer frame: the carriage on its two steel rods, with belts running along each side" width="2400" height="1800">
+          <figcaption class="media-caption">The original gantry.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Electronics</h2>
+        <p>
+          A CNC Shield V3 on an Arduino Uno turns G-code into step and direction
+          signals, and DRV8825 drivers power each stepper. A normally closed
+          emergency stop cuts everything if it&rsquo;s pressed or a wire comes
+          loose. The spindle is switched by a dual MOSFET module using PWM, and
+          M3/M5 commands were tested at around 12,000&nbsp;RPM. I built a cover and
+          holder for the Arduino and shield, with two holes drilled so the USB
+          port lines up with the opening in the side.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-shield.jpg" alt="The CNC Shield V3 with its stepper drivers, held in one hand while being wired" width="1800" height="2400">
+          <figcaption class="media-caption">Wiring the CNC Shield V3.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-mosfet.jpg" alt="The dual MOSFET module held in the palm of a hand" width="1800" height="2400">
+          <figcaption class="media-caption">The dual MOSFET module that switches the spindle.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-arduino-holder.jpg" alt="The Arduino Uno mounted on a red 3D-printed holder inside the machine, beside the power supply" width="1800" height="2400">
+          <figcaption class="media-caption">The Arduino on its printed holder.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-shield-mounted.jpg" alt="The shield and drivers fully wired on the Arduino inside the machine" width="1800" height="2400">
+          <figcaption class="media-caption">The shield and drivers wired in.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-cover.jpg" alt="The red cover fitted over the electronics inside the machine" width="1800" height="2400">
+          <figcaption class="media-caption">The electronics cover.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-vref.jpg" alt="A multimeter reading the reference voltage on a stepper driver" width="1070" height="601">
+          <figcaption class="media-caption">Setting the driver current with a multimeter.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Getting the axes moving</h2>
+        <ul class="skills__list">
+          <li><strong>Current limit.</strong> I first set the drivers to 1.5&nbsp;A, but the DRV8825&rsquo;s current limit is VREF&nbsp;&divide;&nbsp;2, not VREF. I corrected it to 0.75&nbsp;A.</li>
+          <li><strong>Wire mismatch.</strong> The X stepper moved erratically because the coil pairs on the old printer weren&rsquo;t documented. Swapping one pair fixed the direction.</li>
+          <li><strong>Microstepping.</strong> At 1/2 microstepping the motion was loud and shaky. Adding jumpers for 1/16 made it smooth with enough torque, and a later X-axis test at 1/32 was smoother still.</li>
+          <li><strong>Y-axis direction.</strong> The Y axis ran backwards, which I fixed in GRBL with <code>$3=2</code> to invert it.</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-stepper.jpg" alt="A stepper motor and belt at the corner of the gantry" width="1800" height="2400">
+          <figcaption class="media-caption">One of the original steppers and its belt.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-electronics-bay.jpg" alt="The machine opened up from behind, showing the power supply and wiring" width="2400" height="1800">
+          <figcaption class="media-caption">The electronics bay, opened up.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Spindle and mounts</h2>
+        <p>
+          The spindle mounts on a 3&nbsp;mm aluminium plate that I cut with a hole
+          saw and bolted to the carriage. It bent the plastic carriage at
+          first, so I added washers to spread the load. I then checked that the
+          spindle could never hit the machine body. The original screen holder
+          was too hard to cut, so I 3D-printed a holder for the emergency stop
+          to the same dimensions.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-spindle-mount.jpg" alt="The spindle clamped under an aluminium plate on the printer&rsquo;s carriage" width="1000" height="889">
+          <figcaption class="media-caption">The spindle on its aluminium plate.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-spindle-top.jpg" alt="Looking down into the machine at the spindle mounted on the carriage" width="1800" height="2400">
+          <figcaption class="media-caption">The spindle from above.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <video src="../videos/cnc-spindle-test.mp4" poster="../images/cnc-spindle-test-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the spindle spinning up on the machine"></video>
+          <figcaption class="media-caption">Spinning up the spindle.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/cnc-spindle-bit.mp4" poster="../images/cnc-spindle-bit-poster.jpg" width="958" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the spindle moving along the gantry inside the machine"></video>
+          <figcaption class="media-caption">The spindle travelling on the gantry.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-estop.jpg" alt="The emergency stop mounted in a 3D-printed holder on the side of the machine" width="1800" height="2400">
+          <figcaption class="media-caption">The emergency stop in its printed holder.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-side.jpg" alt="The side of the machine with the power inlet, switch and a warning label" width="1800" height="2400">
+          <figcaption class="media-caption">Power inlet and switch.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Software</h2>
+        <p>
+          I drew the job in Fusion 360: a sketch of concentric rectangles, a
+          setup that defines the stock and moves the work zero to its
+          bottom-left corner, and a 2D contour toolpath split into three depth
+          passes instead of one. I simulated every toolpath before running it,
+          then sent the G-code to the machine with Universal G-Code Sender.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-ugs.jpg" alt="Universal G-Code Sender on a laptop with a job loaded" width="1765" height="992">
+          <figcaption class="media-caption">The job loaded in Universal G-Code Sender.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/cnc-ugs-dro.mp4" poster="../images/cnc-ugs-dro-poster.jpg" width="958" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of Universal G-Code Sender running the rectangles job, with the X, Y and Z readouts changing"></video>
+          <figcaption class="media-caption">Running the rectangles job.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Safety</h2>
+        <ul class="skills__list">
+          <li>An emergency stop, wired normally closed</li>
+          <li>The enclosure kept closed while cutting</li>
+          <li>Safety goggles</li>
+          <li>The workpiece secured before every cut</li>
+          <li>An air cut before every real cut</li>
+          <li>All wires taped</li>
+          <li>Hands kept out of the machine while it runs</li>
+          <li>A wasteboard over the metal bed, so the bit never reaches it</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-wasteboard.jpg" alt="The MDF wasteboard fitted over the machine bed" width="1800" height="2400">
+          <figcaption class="media-caption">The wasteboard over the metal bed.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-stock.jpg" alt="The stock screwed down onto the wasteboard, ready to cut" width="1800" height="2400">
+          <figcaption class="media-caption">Stock screwed down for a cut.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Cutting</h2>
+        <ul class="skills__list">
+          <li><strong>First cut.</strong> The bit plunged into the wood early, the Y stepper overheated, and the feed rate caused tear-out. I halved the feed rate from 400 to 200.</li>
+          <li><strong>Air cut.</strong> I reduced the depth from 1.5&nbsp;mm to 1&nbsp;mm per pass over three passes. The Y stepper overheated again.</li>
+          <li><strong>Cooling.</strong> I mounted a fan on the cover to cool the stepper drivers, with a hole drilled for the air intake.</li>
+          <li><strong>Final cut.</strong> With the lower feed rate, the fan, three passes and 30-second pauses between rectangles, the job ran. The Y stepper still overheated, and because G-Code Sender kept sending commands, the machine lost track of its Y position and the Y dimension came out skewed.</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <video src="../videos/cnc-first-cut.mp4" poster="../images/cnc-first-cut-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the first cut, the bit moving over the wood"></video>
+          <figcaption class="media-caption">The first cut, sped up 4&times;.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-first-cut.jpg" alt="Close-up of the first cut, showing tear-out along the groove" width="2400" height="1800">
+          <figcaption class="media-caption">Tear-out on the first cut.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack">
+        <figure class="reveal">
+          <video src="../videos/cnc-air-cut.mp4" poster="../images/cnc-air-cut-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of an air cut, the bit moving just above the wood"></video>
+          <figcaption class="media-caption">An air cut, sped up 3&times;.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-fan.jpg" alt="The cooling fan mounted on the electronics cover" width="1800" height="2400">
+          <figcaption class="media-caption">The cooling fan for the drivers.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-fan-intake.jpg" alt="The hole drilled in the cover for the fan&rsquo;s air intake" width="1800" height="2400">
+          <figcaption class="media-caption">The intake hole for the fan.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <video src="../videos/cnc-final-cut.mp4" poster="../images/cnc-final-cut-poster.jpg" width="720" height="1280"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Sped-up video of the final cut, the bit tracing a rectangle"></video>
+          <figcaption class="media-caption">The final cut, sped up 2&times;.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/cnc-final-cut-close.mp4" poster="../images/cnc-final-cut-close-poster.jpg" width="720" height="1280"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Close-up video of the bit cutting, with chips flying"></video>
+          <figcaption class="media-caption">Close-up of the bit cutting.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-final-cut-chips.jpg" alt="The final cut in progress, concentric rectangles surrounded by chips" width="2400" height="1800">
+          <figcaption class="media-caption">Partway through the final cut.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-final-cut.jpg" alt="The final cut seen from the side, with the bit beside the grooves" width="1800" height="2400">
+          <figcaption class="media-caption">Concentric rectangles taking shape.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/cnc-first-cut-piece.jpg" alt="The first test piece, a partial rectangle cut into MDF" width="1800" height="2400">
+          <figcaption class="media-caption">The first test piece.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/cnc-final-piece.jpg" alt="The finished piece: concentric rectangles cut into MDF, skewed in one direction" width="1800" height="2400">
+          <figcaption class="media-caption">The final piece. The skew comes from the Y axis losing steps.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>What I learned</h2>
+        <p>
+          The Y axis fails first because one motor drives two belts, while X
+          drives only one. The screws holding the stock also left too little
+          clearance from the bit. Fixing the Y axis&rsquo;s load, rather than
+          only cooling it, is the next step to getting accurate cuts.
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <!-- OTHER WORKS — every project except this one -->
+  <section class="other-works">
+    <div class="wrap">
+      <h2 class="other-works__heading">Other works</h2>
+      <ul>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-3.html">
+            <span class="other-works__title">VEX Robotics Competition — Over Under</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-5.html">
+            <span class="other-works__title">FPV Drone</span>
+            <span class="other-works__category">Airframe + Electronics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-4.html">
+            <span class="other-works__title">VEX Robotics Competition — High Stakes</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-2.html">
+            <span class="other-works__title">FIRST Robotics Competition</span>
+            <span class="other-works__category">Mechanical Design + Fabrication</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-7.html">
+            <span class="other-works__title">Robotic Dog V1</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-9.html">
+            <span class="other-works__title">TechTrike</span>
+            <span class="other-works__category">Vehicle Design</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-8.html">
+            <span class="other-works__title">Robotic Dog V2</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-6.html">
+            <span class="other-works__title">Inverted Pendulum</span>
+            <span class="other-works__category">Controls + Embedded</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span data-year>2025</span> Aryan Pandey</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="../index.html">Index</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

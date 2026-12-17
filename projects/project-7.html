@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Robotic Dog V1 — Aryan Pandey</title>
+<meta name="description" content="Designing, building and programming a 12-servo quadruped robot with inverse kinematics — Aryan Pandey.">
+
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+<!-- Back to the index. The header bar is gone, so this is the way home. -->
+<a class="close-link" href="../index.html" aria-label="Back to the index">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 4 L20 20 M20 4 L4 20"/>
+  </svg>
+</a>
+
+<div class="page-fade">
+<main id="main">
+
+  <article>
+    <header class="project-header wrap">
+      <a class="back-link" href="../index.html">
+        <span class="back-link__arrow" aria-hidden="true">&larr;</span> Home
+      </a>
+      <h1 class="project-title">Robotic Dog V1</h1>
+      <p class="project-category">Legged Robotics</p>
+
+      <dl class="project-meta">
+        <div class="project-meta__item">
+          <dt>Context</dt>
+          <dd>School engineering course</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Year</dt>
+          <dd>2025&ndash;26</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Role</dt>
+          <dd>Design, build + programming</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="wrap">
+      <p class="project-intro">
+        Robotic Dog V1, named Torque, is a four-legged walking robot I designed,
+        built and programmed for a school engineering course. Each leg has
+        three joints, so twelve servos move the robot, and an ESP32-S3 works
+        out every joint angle with inverse kinematics so each foot follows a
+        straight path along the ground. It went through several leg designs,
+        and testing showed clearly what V2 needed to fix.
+      </p>
+
+      <section class="project-text">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3 class="skills__heading">Hard skills</h3>
+            <ul class="skills__list">
+            <li>CAD and designing parts for 3D printing in PLA</li>
+            <li>Inverse kinematics using the sine and cosine rules</li>
+            <li>Programming gaits in C++ on the Arduino IDE</li>
+            <li>Electronics integration: ESP32-S3, PCA9685 servo driver, UBEC power</li>
+            <li>Belt drives, tensioners and gear reduction</li>
+            <li>Writing a design specification and testing against it</li>
+            <li>Weight budgeting and lightweighting parts</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="skills__heading">Soft skills</h3>
+            <ul class="skills__list">
+            <li>Persistence: iterating through several leg designs</li>
+            <li>Self-directed learning: teaching myself the maths behind inverse kinematics</li>
+            <li>Critical self-evaluation: reporting honestly when the robot walked poorly</li>
+            <li>Analytical thinking: tracing problems back to their causes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <figure class="media-full reveal">
+      <img src="../images/dog1-standing.jpg" alt="The robot standing on a table, seen from the side, with its legs bent under a black 3D-printed body" width="2400" height="1800">
+    </figure>
+
+    <div class="wrap">
+      <section class="project-text">
+        <h2>Specification</h2>
+        <ul class="skills__list">
+          <li>Four legs with three degrees of freedom each: hip yaw, hip pitch and knee pitch</li>
+          <li>Upper leg up to 95&nbsp;mm and lower leg up to 80&nbsp;mm</li>
+          <li>Total mass under 2.5&nbsp;kg, with custom parts printed in PLA</li>
+          <li>180&deg; servos on 5&nbsp;V, at least 12&nbsp;kg&middot;cm at the knee and 25&nbsp;kg&middot;cm at the hip</li>
+          <li>ESP32-S3 controller, PCA9685 servo driver, and a UBEC supplying 5&nbsp;V at up to 20&nbsp;A</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-torque.jpg" alt="Top view of the finished robot with TORQUE printed on its back plate" width="1800" height="2400">
+          <figcaption class="media-caption">Torque, finished.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-in-hand.jpg" alt="The robot held up by one hand, seen from above, with the battery and wiring on its back" width="1800" height="2400">
+          <figcaption class="media-caption">Held up by hand, from above.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-cad.jpg" alt="Line drawing of the robot&rsquo;s CAD model, three-quarter view, showing the body and four two-segment legs" width="1160" height="954">
+          <figcaption class="media-caption">The design in CAD.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-leg-notes.jpg" alt="Close-up of a leg with red hand-written notes marking parts of the joint" width="1333" height="1284">
+          <figcaption class="media-caption">Notes on a leg joint.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Design evolution</h2>
+        <p>
+          I started with the overall geometry, then designed a first leg
+          driven by DC motors. The next version switched to servos running on
+          bearings. From there, each change came from a problem I found:
+        </p>
+        <ul class="skills__list">
+          <li>The lower leg was redesigned to allow sideways movement.</li>
+          <li>A servo was skipping on its belt, so I added belt tensioners.</li>
+          <li>The servos needed more usable torque, so I added a 3:1 gear reduction.</li>
+          <li>A middle section was added to the body to house the electronics.</li>
+        </ul>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-leg-prototype.jpg" alt="An early white 3D-printed leg prototype with a servo and pulley" width="1800" height="2400">
+          <figcaption class="media-caption">An early leg prototype, with the servo driving the joint through a belt.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-leg-prototype-2.jpg" alt="Another white printed leg prototype with the servo mounted in a housing" width="1800" height="2400">
+          <figcaption class="media-caption">Another leg prototype.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-leg-prototype-3.jpg" alt="A white printed leg segment with a servo and toothed pulley, on a dark mat" width="1800" height="2400">
+          <figcaption class="media-caption">The servo and pulley up close.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-leg-prototype-4.jpg" alt="A white printed leg segment seen from above with its pulley and servo" width="1800" height="2400">
+          <figcaption class="media-caption">The upper leg from above.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-leg-prototype-5.jpg" alt="A white printed lower leg joined to the servo housing" width="1800" height="2400">
+          <figcaption class="media-caption">Upper and lower leg joined.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/dog1-leg-measure.mp4" poster="../images/dog1-leg-measure-poster.jpg" width="720" height="1280"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the white prototype leg moving beside a steel ruler"></video>
+          <figcaption class="media-caption">Measuring the leg&rsquo;s travel against a ruler.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack">
+        <figure class="reveal">
+          <video src="../videos/dog1-leg-prototype-motion.mp4" poster="../images/dog1-leg-prototype-motion-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the white prototype leg swinging through its motion, seen from above"></video>
+          <figcaption class="media-caption">The prototype leg running through its motion.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Inverse kinematics and gait</h2>
+        <p>
+          To walk, each foot has to move in a straight line along the ground,
+          but the servos only control joint angles. Inverse kinematics works
+          backwards from where the foot should be to the angles that put it
+          there. I wrote it in C++ on the Arduino IDE, using the cosine and sine
+          rules on the triangle formed by the upper leg, lower leg and the line
+          from hip to foot. The ESP32-S3 then sends each angle to the servos
+          through the PCA9685 driver.
+        </p>
+        <p>
+          Later versions of the code staggered the timing between legs, so
+          only one leg lifts at a time and three are always on the ground.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <video src="../videos/dog1-gait-test.mp4" poster="../images/dog1-gait-test-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the robot propped up on a box while its legs run through the walking gait"></video>
+          <figcaption class="media-caption">Gait test with the robot propped up on a box.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <video src="../videos/dog1-gait-test-2.mp4" poster="../images/dog1-gait-test-2-poster.jpg" width="1280" height="720"
+                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the robot on a box, its legs stepping in sequence"></video>
+          <figcaption class="media-caption">A second gait test with different leg timing.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-assembly.jpg" alt="The robot partway through assembly on a desk, black printed body with servos in each leg" width="1800" height="2400">
+          <figcaption class="media-caption">Partway through assembly.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-underside.jpg" alt="The robot&rsquo;s underside with the UBEC power regulator and servo wiring" width="1800" height="2400">
+          <figcaption class="media-caption">The underside, with the UBEC in the middle.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Electronics</h2>
+        <p>
+          The ESP32-S3 works out the joint angles and sends them to the PCA9685,
+          which generates the control signal for all twelve servos. A UBEC
+          steps the battery down to 5&nbsp;V and can supply up to 20&nbsp;A, enough
+          for all twelve servos to draw current at once.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-controller.jpg" alt="A hand holding the controller board with jumper wires connected" width="2400" height="1800">
+          <figcaption class="media-caption">Testing the controller board.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-power-test.jpg" alt="Battery, UBEC and servo driver connected on a desk for a power test" width="2400" height="1800">
+          <figcaption class="media-caption">Testing the power supply on the bench.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-wiring-harness.jpg" alt="The robot&rsquo;s wiring harness laid out with its connectors" width="2400" height="1800">
+          <figcaption class="media-caption">The wiring harness.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-wiring-notes.jpg" alt="Photo of the robot&rsquo;s wiring with red hand-written annotations labelling each connection" width="2272" height="1704">
+          <figcaption class="media-caption">Wiring, annotated.</figcaption>
+        </figure>
+      </div>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/dog1-electronics-test.jpg" alt="Battery, power regulator and wiring laid out on a desk for a bench test" width="1800" height="2400">
+          <figcaption class="media-caption">Bench-testing the power electronics.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/dog1-wiring.jpg" alt="Top view of the controller board and wiring mounted on the robot&rsquo;s back" width="1800" height="2400">
+          <figcaption class="media-caption">Electronics mounted on the robot.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Testing</h2>
+        <p>
+          I never got V1 fully walking on the ground. The two main causes were
+          slack in the servos, which let the legs move without the servo
+          turning, and too little grip at the feet. Getting it to walk became
+          the main goal for V2.
+        </p>
+      </section>
+
+      <section class="project-text">
+        <h2>What V2 needs to fix</h2>
+        <p>
+          <strong>Stability.</strong> The robot tips easily because its centre
+          of gravity is high, its feet have a small contact area, and the servos
+          are weak. A centre of gravity that shifts to stay inside the triangle
+          formed by the three legs on the ground would keep it balanced.
+        </p>
+        <p>
+          <strong>Grip.</strong> A rubber foot with built-in cushioning would
+          stop it slipping.
+        </p>
+        <p>
+          <strong>Weight.</strong> Lightening the middle box, the top connection
+          pieces and both leg segments, and dropping the tensioners from the
+          upper legs, takes the robot from 1200&nbsp;g to about 890&nbsp;g. That
+          takes load off the servos.
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <!-- OTHER WORKS — every project except this one -->
+  <section class="other-works">
+    <div class="wrap">
+      <h2 class="other-works__heading">Other works</h2>
+      <ul>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-3.html">
+            <span class="other-works__title">VEX Robotics Competition — Over Under</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-5.html">
+            <span class="other-works__title">FPV Drone</span>
+            <span class="other-works__category">Airframe + Electronics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-4.html">
+            <span class="other-works__title">VEX Robotics Competition — High Stakes</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-2.html">
+            <span class="other-works__title">FIRST Robotics Competition</span>
+            <span class="other-works__category">Mechanical Design + Fabrication</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-9.html">
+            <span class="other-works__title">TechTrike</span>
+            <span class="other-works__category">Vehicle Design</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-1.html">
+            <span class="other-works__title">CNC Conversion</span>
+            <span class="other-works__category">Machining + Motion Control</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-8.html">
+            <span class="other-works__title">Robotic Dog V2</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-6.html">
+            <span class="other-works__title">Inverted Pendulum</span>
+            <span class="other-works__category">Controls + Embedded</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span data-year>2025</span> Aryan Pandey</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="../index.html">Index</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

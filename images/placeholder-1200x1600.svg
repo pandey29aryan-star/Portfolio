@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-label="Placeholder image 1200x1600">
+  <rect width="1200" height="1600" fill="#dbe2ea"/>
+  <rect x="1" y="1" width="1198" height="1598" fill="none" stroke="#c2ccd9" stroke-width="2"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="75" fill="#5f6d80" letter-spacing="2">1200x1600</text>
+</svg>

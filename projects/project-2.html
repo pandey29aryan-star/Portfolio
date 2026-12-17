@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>FIRST Robotics Competition — Aryan Pandey</title>
+<!-- [PLACEHOLDER] Meta description -->
+<meta name="description" content="Designing the elevator for a FIRST Robotics Competition robot in the 2025 season — Aryan Pandey.">
+
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+<!-- Back to the index. The header bar is gone, so this is the way home. -->
+<a class="close-link" href="../index.html" aria-label="Back to the index">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 4 L20 20 M20 4 L4 20"/>
+  </svg>
+</a>
+
+<div class="page-fade">
+<main id="main">
+
+  <article>
+    <header class="project-header wrap">
+      <a class="back-link" href="../index.html">
+        <span class="back-link__arrow" aria-hidden="true">&larr;</span> Home
+      </a>
+      <h1 class="project-title">FIRST Robotics Competition</h1>
+      <p class="project-category">Competition Robotics</p>
+
+      <dl class="project-meta">
+        <div class="project-meta__item">
+          <dt>Team</dt>
+          <dd>FRC 8503 Raid One</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Year</dt>
+          <dd>2025</dd>
+        </div>
+        <div class="project-meta__item">
+          <dt>Role</dt>
+          <dd>Elevator design + fabrication</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="wrap">
+      <!-- [PLACEHOLDER] Expand with elevator specifics once ready: drive
+           ratio, travel height, rigging, what changed between iterations. -->
+      <p class="project-intro">
+        The FIRST Robotics Competition is an international high-school
+        competition where teams get a few weeks to design, build and program a
+        full-size robot for that season&rsquo;s game, then play it in alliances
+        of three against other teams. On FRC 8503 Raid One I designed and built
+        the robot&rsquo;s elevator: a three-stage lift driven by a belt system,
+        with parts CNC-machined from aluminium box tubing and SLS 3D-printed. The robot ranked second at the Canadian Pacific
+        Regional and first at the Taiwan Regional, and the team went on to
+        compete at the World Championship.
+      </p>
+      <p class="project-intro">
+        Most elevators only move straight up and down. Ours also rotated, so one
+        mechanism could score coral up to Level 3 of the reef, handle algae, and
+        climb at the end of the match. It has three stages so it stays under
+        the robot&rsquo;s starting height limit when folded down and still
+        reaches Level 3. Lift speed and a tight weight budget drove the design;
+        the weight budget is why the box tubing has a pocket pattern down
+        each side.
+      </p>
+
+      <section class="project-text">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3 class="skills__heading">Hard skills</h3>
+            <ul class="skills__list">
+            <li>Multi-stage elevator design</li>
+            <li>Belt drive design and tensioning</li>
+            <li>CNC machining of aluminium box tubing</li>
+            <li>Designing parts for SLS 3D printing</li>
+            <li>Weight reduction through pocketing</li>
+            <li>Tolerancing to remove play and wobble</li>
+            <li>Integrating encoders and limit switches</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="skills__heading">Soft skills</h3>
+            <ul class="skills__list">
+            <li>Teamwork: coordinating with the drivetrain, electrical and programming subteams</li>
+            <li>Time management: delivering three versions in three months</li>
+            <li>Persistence: reworking the design until the belt skipping and wobble were solved</li>
+            <li>Accountability: seeing a mechanism through from design to finished parts</li>
+            <li>Composure: performing at regionals and the World Championship</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <figure class="media-full reveal">
+      <img src="../images/frc-robot-pits.jpg" alt="The finished robot in the pits at competition, elevator raised above a teal chassis, with the driver station on a cart beside it" width="3000" height="2250">
+    </figure>
+
+    <div class="wrap">
+      <div class="media-stack">
+        <figure class="reveal">
+          <img src="../images/frc-elevator.jpg" alt="The elevator on the bench: aluminium tube stages with lightening pockets, a teal inner stage, and rollers guiding each stage" width="1800" height="2400">
+          <figcaption class="media-caption">The elevator stages on the bench. The pocket pattern cuts weight; each stage slides on rollers along the one below it.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>How it works</h2>
+        <p>
+          All three stages move together, driven through a belt system by two
+          Kraken X60 motors, and each stage slides on rollers along the one
+          below it. The lift is powered both up and down, and springs
+          help it on the way up so the motors don&rsquo;t carry the whole load.
+          Tensioners at the top keep the belts tight. A magnetic encoder tracks
+          the lift&rsquo;s height, and limit switches mark the ends of its travel.
+        </p>
+        <p>
+          The whole elevator also rotates around one large gear at its base, and the robot
+          climbs using that same rotation instead of a separate climber.
+        </p>
+      </section>
+
+      <div class="media-stack media-stack--two">
+        <figure class="reveal">
+          <img src="../images/frc-chassis-top.jpg" alt="Top-down view of the robot chassis with four swerve modules, the electronics bay, and the elevator base mounted at one end" width="1800" height="2400">
+          <figcaption class="media-caption">Chassis from above, with the elevator base mounted at the front.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="../images/frc-drivetrain-wiring.jpg" alt="Close-up of a Kraken X60 motor and belt drive beside the power distribution hub during assembly" width="1800" height="2400">
+          <figcaption class="media-caption">Motors and belt runs going in beside the power distribution hub.</figcaption>
+        </figure>
+      </div>
+
+      <section class="project-text">
+        <h2>Build and testing</h2>
+        <p>
+          I designed and built the elevator over about three months, going
+          through three versions. Each one was faster, more precise and more
+          accurate than the last, and lighter. The box tubing was CNC-machined and the custom
+          parts were SLS 3D-printed. Early on the belt skipped teeth because it
+          wasn&rsquo;t tight enough, so I added the tensioners. The lift also
+          wobbled, which I fixed by tightening the tolerances.
+        </p>
+      </section>
+
+      <div class="media-stack">
+        <figure class="reveal">
+          <img src="../images/frc-rising-all-star-award.jpg" alt="The 2025 Rising All-Star Award trophy from the Canadian Pacific Regional, three clear acrylic columns on a black base" width="1800" height="2400">
+          <figcaption class="media-caption">The team also received the 2025 Rising All-Star Award at the Canadian Pacific Regional.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- OTHER WORKS — every project except this one -->
+  <section class="other-works">
+    <div class="wrap">
+      <h2 class="other-works__heading">Other works</h2>
+      <ul>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-3.html">
+            <span class="other-works__title">VEX Robotics Competition — Over Under</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-5.html">
+            <span class="other-works__title">FPV Drone</span>
+            <span class="other-works__category">Airframe + Electronics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-4.html">
+            <span class="other-works__title">VEX Robotics Competition — High Stakes</span>
+            <span class="other-works__category">Competition Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-7.html">
+            <span class="other-works__title">Robotic Dog V1</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-9.html">
+            <span class="other-works__title">TechTrike</span>
+            <span class="other-works__category">Vehicle Design</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-1.html">
+            <span class="other-works__title">CNC Conversion</span>
+            <span class="other-works__category">Machining + Motion Control</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-8.html">
+            <span class="other-works__title">Robotic Dog V2</span>
+            <span class="other-works__category">Legged Robotics</span>
+          </a>
+        </li>
+        <li class="other-works__item">
+          <a class="other-works__link" href="project-6.html">
+            <span class="other-works__title">Inverted Pendulum</span>
+            <span class="other-works__category">Controls + Embedded</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span data-year>2025</span> Aryan Pandey</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="../index.html">Index</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

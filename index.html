@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Aryan Pandey — Robotics + Mechanical Design</title>
+<meta name="description" content="Aryan Pandey designs and builds robots, from FRC and VEX competition machines to a walking quadruped and a converted CNC router.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Display face for the name. Falls back to the system sans if it cannot
+     load, so the page is never held up waiting for it. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+
+<link rel="stylesheet" href="css/style.css">
+<!-- Flags that JS is available so transitions can be styled without a flash of hidden content -->
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body class="page-home">
+<a class="skip-link" href="#index">Skip to index</a>
+
+
+<div class="page-fade">
+<main id="main">
+
+  <!-- ==========================================================================
+       HERO
+       ========================================================================== -->
+  <section class="hero wrap plot-pending">
+
+    <!-- Blueprint grid + a CNC-style crosshair that follows the cursor, with a
+         live X/Y readout in millimetres from the bottom-left corner, like a
+         machine's position display. Decorative only: hidden from screen
+         readers, and switched off on touch screens and under reduced motion. -->
+    <div class="hero__grid" aria-hidden="true"></div>
+    <!-- Warping grid: a canvas version of the grid above that bends towards
+         the cursor and ripples on click. When it runs, it hides the static one. -->
+    <canvas class="warp-grid" aria-hidden="true" data-warp-grid></canvas>
+    <div class="hero__ruler hero__ruler--top" aria-hidden="true"></div>
+    <div class="hero__ruler hero__ruler--left" aria-hidden="true"></div>
+    <!-- Inverse-kinematics leg. main.js solves the hip and knee angles with
+         the cosine rule (the same maths as Robotic Dog V1) so the foot follows
+         the cursor; with no cursor it walks a stepping gait on its own. -->
+    <svg class="ik-leg" aria-hidden="true" data-ik-leg>
+      <line class="ik-leg__outline" data-link="thigh"/>
+      <line class="ik-leg__fill" data-link="thigh"/>
+      <line class="ik-leg__centre" data-link="thigh"/>
+      <line class="ik-leg__outline" data-link="shin"/>
+      <line class="ik-leg__fill" data-link="shin"/>
+      <line class="ik-leg__centre" data-link="shin"/>
+      <path class="ik-leg__trail" data-trail/>
+      <path class="ik-leg__arc" data-arc="hip"/>
+      <path class="ik-leg__arc" data-arc="knee"/>
+      <circle class="ik-leg__joint" r="15" data-joint="hip"/>
+      <circle class="ik-leg__pin" r="4.5" data-pin="hip"/>
+      <circle class="ik-leg__joint" r="12" data-joint="knee"/>
+      <circle class="ik-leg__pin" r="4" data-pin="knee"/>
+      <circle class="ik-leg__joint ik-leg__foot" r="17" data-joint="foot"/>
+      <circle class="ik-leg__pin" r="5" data-pin="foot"/>
+      <text class="ik-leg__label" data-label="hip"></text>
+      <text class="ik-leg__label" data-label="knee"></text>
+      <text class="ik-leg__hint" data-hint>IK LEG &middot; MOVE YOUR CURSOR</text>
+    </svg>
+    <!-- CNC toolpath plotter: the cursor cuts a fading toolpath and the
+         console streams matching G-code. With no cursor it runs a job on its
+         own. Wide screens only. -->
+    <canvas class="toolpath" aria-hidden="true" data-toolpath></canvas>
+    <div class="gcode-console" aria-hidden="true" data-console>
+      <div class="gcode-console__head">
+        <span>Console</span>
+        <span class="gcode-console__state" data-console-state>IDLE</span>
+        <button class="gcode-console__rerun" type="button" data-plot-rerun hidden>Run again</button>
+      </div>
+      <ol class="gcode-console__lines" data-console-lines></ol>
+    </div>
+    <div class="hero__crosshair" aria-hidden="true" data-crosshair>
+      <span class="hero__crosshair-x"></span>
+      <span class="hero__crosshair-y"></span>
+      <span class="hero__readout" data-readout>X 0.000 &nbsp;Y 0.000</span>
+    </div>
+
+    <div class="hero__text">
+      <p class="hero__eyebrow">Mechanical design &middot; Robotics &middot; Fabrication</p>
+      <h1 class="hero__name">Aryan Pandey</h1>
+      <!-- The last word cycles through the list in data-cycle. Screen readers
+           get the static sentence in the visually-hidden span instead. -->
+      <p class="hero__tagline">
+        <span class="visually-hidden">I design and build robots, drones and machines.</span>
+        <span aria-hidden="true">I design and build
+          <span class="hero__cycle" data-cycle="robots|drones|walking robots|CNC machines|elevators">robots</span>.</span>
+      </p>
+      <ul class="hero__stats">
+        <li><span class="hero__stat-num">2&times;</span> World Championship competitor</li>
+        <li><span class="hero__stat-num">1st</span> Formosa 2024, Tournament Champion</li>
+        <li><span class="hero__stat-num">1st</span> FRC Taiwan Regional rankings</li>
+      </ul>
+      <a class="hero__status" href="#contact">
+        <span class="hero__status-dot" aria-hidden="true"></span>
+        Open to internships &amp; collaborations
+      </a>
+    </div>
+
+    <!-- RoboticDogV1drawing.png was exported on a white background, which would
+         show as a white box on the page. The -cutout version is the same
+         drawing with the white keyed out (luminance used as alpha, so the
+         antialiasing survives) — your original is untouched beside it. -->
+    <figure class="hero__art">
+      <!-- The frame hugs the drawing, so the canvases and callout percentages
+           line up with it exactly; the figure is the full column. -->
+      <div class="hero__art-frame">
+        <img src="images/dog1-lineart-cutout.png"
+             alt="Line drawing of the Robotic Dog V1 quadruped robot, three-quarter view"
+             width="1045" height="950">
+        <!-- CNC plot: main.js traces the drawing on these two canvases (ink, and
+             the moving tool) from js/plot-drawings.js, then fades the real image in. -->
+        <canvas class="plot plot--ink" aria-hidden="true" data-plot-ink></canvas>
+        <canvas class="plot plot--tool" aria-hidden="true" data-plot-tool></canvas>
+        <!-- Engineering-drawing callouts. Anchor and label positions are
+             percentages of the drawing; edit the numbers to move them. Shown
+             on wide screens only. -->
+        <div class="callouts" aria-hidden="true">
+        <svg class="callouts__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line pathLength="1" style="--i:0" x1="49.5" y1="5.7" x2="65.4" y2="-4.3"/>
+          <line pathLength="1" style="--i:1" x1="83.5" y1="40.0" x2="100" y2="11.8"/>
+          <line pathLength="1" style="--i:2" x1="79.0" y1="70.3" x2="100" y2="86.4"/>
+          <line pathLength="1" style="--i:3" x1="48.3" y1="93.5" x2="0" y2="99.5"/>
+          <line pathLength="1" style="--i:4" x1="1.8" y1="52.1" x2="4.1" y2="15.8"/>
+        </svg>
+        <span class="callout__dot" style="--i:0; left:49.5%; top:5.7%"></span>
+        <span class="callout__dot" style="--i:1; left:83.5%; top:40.0%"></span>
+        <span class="callout__dot" style="--i:2; left:79.0%; top:70.3%"></span>
+        <span class="callout__dot" style="--i:3; left:48.3%; top:93.5%"></span>
+        <span class="callout__dot" style="--i:4; left:1.8%; top:52.1%"></span>
+        <span class="callout__label callout__label--start" style="--i:0; left:65.4%; top:-4.3%">3D-printed PLA body</span>
+        <span class="callout__label callout__label--end" style="--i:1; left:100%; top:11.8%">3:1 reduction for torque</span>
+        <span class="callout__label callout__label--end" style="--i:2; left:100%; top:86.4%">3 DOF per leg · 12 servos</span>
+        <span class="callout__label callout__label--start" style="--i:3; left:0%; top:99.5%">Inverse-kinematics gait</span>
+        <span class="callout__label callout__label--end" style="--i:4; left:4.1%; top:15.8%">Hip servos · 25 kg·cm</span>
+        </div>
+      </div>
+    </figure>
+
+
+    <!-- Title block, as in the corner of an engineering drawing. Wide screens only. -->
+    <dl class="hero__titleblock" aria-label="About this site">
+      <div><dt>Drawn</dt><dd>A. Pandey</dd></div>
+      <div><dt>Location</dt><dd>Singapore</dd></div>
+      <div><dt>Subject</dt><dd data-tb-subject>Robotic Dog V1</dd></div>
+      <div><dt>Sheet</dt><dd data-tb-sheet>5 of 9</dd></div>
+    </dl>
+
+    <a class="hero__scroll" href="#index" data-scroll-cue>
+      <span>See the work</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4 V20 M5 13 L12 20 L19 13"/></svg>
+    </a>
+
+
+  </section>
+
+  <!-- ==========================================================================
+       INDEX — three collapsible lines
+       Each line is a button + a panel. Closed by default once JS has run; with
+       JS off every panel stays open so nothing is unreachable. Only one line is
+       open at a time. Deep links work: index.html#portfolio opens that line.
+       ========================================================================== -->
+  <section class="lines" id="index">
+    <h2 class="visually-hidden">Index</h2>
+
+    <!-- ---------- Line 1 — About ---------- -->
+    <article class="line" id="about">
+      <h3 class="line__heading">
+        <button class="line__toggle" type="button" aria-expanded="true" aria-controls="panel-about">
+          <span class="line__label">About</span>
+          <span class="line__indicator" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="line__panel" id="panel-about">
+        <div class="line__panel-inner">
+          <div class="line__body">
+            <p class="line__lead">
+              I&rsquo;m a 16-year-old student at UWCSEA East in Singapore who
+              designs and builds robots. I&rsquo;ve competed at the VEX and FRC
+              World Championships, and I&rsquo;m working towards studying
+              mechanical engineering.
+            </p>
+            <p><a class="link-underline" href="about.html">Read the full about page</a></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- Line 2 — Portfolio ---------- -->
+    <article class="line" id="portfolio" data-staged>
+      <h3 class="line__heading">
+        <button class="line__toggle" type="button" aria-expanded="true" aria-controls="panel-portfolio">
+          <!-- The middle O of PORTFOLIO is the scroll indicator. Closed it is a
+               solid disc; open it widens into a track with the disc inside it as
+               the handle, which slides as the row scrolls. The hidden "o" keeps
+               the button reading as "Portfolio" for screen readers. -->
+          <span class="line__label">Portf<span class="line__o" data-slider><span
+            class="visually-hidden">o</span><span class="line__o-handle" data-slider-handle><svg class="line__gear" data-slider-gear
+              viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor"
+              fill-rule="evenodd" d="M 50.00 11.50 L 53.14 0.10 L 66.20 2.70 L 64.73 14.43 L 77.22 22.78 L 87.51 16.93 L 94.90 28.00 L 85.57 35.27 L 88.50 50.00 L 99.90 53.14 L 97.30 66.20 L 85.57 64.73 L 77.22 77.22 L 83.07 87.51 L 72.00 94.90 L 64.73 85.57 L 50.00 88.50 L 46.86 99.90 L 33.80 97.30 L 35.27 85.57 L 22.78 77.22 L 12.49 83.07 L 5.10 72.00 L 14.43 64.73 L 11.50 50.00 L 0.10 46.86 L 2.70 33.80 L 14.43 35.27 L 22.78 22.78 L 16.93 12.49 L 28.00 5.10 L 35.27 14.43 Z M 50 35.00 A 15.0 15.0 0 1 0 50 65.00 A 15.0 15.0 0 1 0 50 35.00 Z"/></svg></span></span>lio</span>
+          <span class="line__indicator" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="line__panel" id="panel-portfolio">
+        <div class="line__panel-inner">
+          <div class="work">
+
+            <!-- The card row. Duplicate one <li class="card"> to add a slot. -->
+            <div class="row-scroll"
+                 data-scroller
+                 tabindex="0"
+                 role="region"
+                 aria-label="Project index — scrolls horizontally">
+
+              <ul class="card-row">
+
+              <!-- Cards run left to right in date order, oldest first.
+                   To change the order, move an <li class="card"> block. -->
+              <!-- ---------- Card 1: VEX Robotics Competition — Over Under ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-3.html">
+                  <img class="card__img" src="images/vex-ou-front.jpg"
+                       alt="VEX Over Under robot, front view" width="1800" height="2400">
+                  <h4 class="card__title">VEX Robotics Competition — Over Under</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 2: FPV Drone ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-5.html">
+                  <img class="card__img" src="images/fpv-drone.jpg"
+                       alt="FPV drone with yellow propellers, held in one hand" width="1800" height="2400">
+                  <h4 class="card__title">FPV Drone</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 3: VEX Robotics Competition — High Stakes ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-4.html">
+                  <img class="card__img" src="images/vex-hs-three-quarter.jpg"
+                       alt="VEX robot 4253B, three-quarter view" width="1800" height="2400">
+                  <h4 class="card__title">VEX Robotics Competition — High Stakes</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 4: FIRST Robotics Competition ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-2.html">
+                  <img class="card__img" src="images/frc-elevator.jpg"
+                       alt="The FRC robot's elevator stages on the bench" width="1800" height="2400">
+                  <h4 class="card__title">FIRST Robotics Competition</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 5: Robotic Dog V1 ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-7.html">
+                  <img class="card__img" src="images/dog1-torque.jpg"
+                       alt="Robotic Dog V1, Torque, seen from above" width="1800" height="2400">
+                  <h4 class="card__title">Robotic Dog V1</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 6: TechTrike ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-9.html">
+                  <img class="card__img" src="images/techtrike-mockup.jpg"
+                       alt="TechTrike full-scale foam chassis mock-up" width="1170" height="1560">
+                  <h4 class="card__title">TechTrike</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 7: CNC Conversion ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-1.html">
+                  <img class="card__img" src="images/cnc-machine.jpg"
+                       alt="The converted CNC machine on a workshop trolley" width="2400" height="1800">
+                  <h4 class="card__title">CNC Conversion</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 8: Robotic Dog V2 ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-8.html">
+                  <img class="card__img" src="images/dog2-leg-rig-2.jpg"
+                       alt="Robotic Dog V2 leg on its test stand" width="1800" height="2400">
+                  <h4 class="card__title">Robotic Dog V2</h4>
+                </a>
+              </li>
+
+              <!-- ---------- Card 9: Inverted Pendulum ---------- -->
+              <li class="card">
+                <a class="card__link" href="projects/project-6.html">
+                  <img class="card__img" src="images/pendulum-lineart-source.jpg"
+                       alt="Inverted pendulum balancing on its belt-driven cart" width="1920" height="1080">
+                  <h4 class="card__title">Inverted Pendulum</h4>
+                </a>
+              </li>
+
+              <!-- [PLACEHOLDER] Add another slot by duplicating one <li class="card">
+                   above. See README.md → "Adding a new project". -->
+
+              </ul>
+
+              <!-- ==========================================================
+                   TIMELINE — one slot per card, the same width and gap, so a
+                   year always sits under the card it belongs to. The rule runs
+                   from the first card's left edge to the last card's right.
+                   [PLACEHOLDER] Move a year by moving its <span> into another
+                   slot; slots are in card order.
+                   ========================================================== -->
+              <ol class="timeline" aria-label="Years">
+                <li class="timeline__slot timeline__slot--marked">
+                  <span class="timeline__year">2023</span>
+                </li>
+                <li class="timeline__slot"></li>
+                <li class="timeline__slot timeline__slot--marked">
+                  <span class="timeline__year">2024</span>
+                </li>
+                <li class="timeline__slot timeline__slot--marked">
+                  <span class="timeline__year">2025</span>
+                </li>
+                <li class="timeline__slot"></li>
+                <li class="timeline__slot"></li>
+                <li class="timeline__slot timeline__slot--marked">
+                  <span class="timeline__year">2026</span>
+                </li>
+                <li class="timeline__slot"></li>
+                <li class="timeline__slot timeline__slot--marked">
+                  <span class="timeline__year">Current</span>
+                </li>
+              </ol>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---------- Line 3 — Contact ---------- -->
+    <article class="line" id="contact">
+      <h3 class="line__heading">
+        <button class="line__toggle" type="button" aria-expanded="true" aria-controls="panel-contact">
+          <span class="line__label">Contact</span>
+          <span class="line__indicator" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="line__panel" id="panel-contact">
+        <div class="line__panel-inner">
+          <div class="line__body">
+            <p class="line__lead">
+              Open to internships, collaborations, and anyone who wants to talk
+              about the projects.
+            </p>
+            <dl class="contact-list">
+              <dt>Email</dt>
+              <dd><a class="link-underline" href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a></dd>
+
+              <dt>Instagram</dt>
+              <dd><a class="link-underline" href="https://instagram.com/aryanp2910" target="_blank" rel="noopener">@aryanp2910</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>&copy; <span data-year>2025</span> Aryan Pandey</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="mailto:pandey29aryan@gmail.com">pandey29aryan@gmail.com</a>
+      <a href="https://instagram.com/aryanp2910" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script src="js/plot-drawings.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
