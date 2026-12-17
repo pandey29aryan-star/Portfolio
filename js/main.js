@@ -1661,4 +1661,29 @@
 
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------------------------------------------------------------------
+     Project videos: they are marked data-autoplay with preload="none", so
+     nothing downloads when the page opens. Each one starts loading and
+     playing when it scrolls near the screen, and pauses when it leaves.
+     --------------------------------------------------------------------- */
+  var autoVideos = document.querySelectorAll('video[data-autoplay]');
+  var playVid = function (v) {
+    if (v.preload !== 'auto') v.preload = 'auto';
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* blocked (e.g. low-power mode): poster stays */ });
+  };
+  if (autoVideos.length) {
+    if ('IntersectionObserver' in window) {
+      var vidObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) playVid(e.target);
+          else if (!e.target.paused) e.target.pause();
+        });
+      }, { rootMargin: '200px 0px' });
+      Array.prototype.forEach.call(autoVideos, function (v) { vidObserver.observe(v); });
+    } else {
+      Array.prototype.forEach.call(autoVideos, playVid);
+    }
+  }
 }());

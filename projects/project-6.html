@@ -7,6 +7,21 @@
 <title>Inverted Pendulum — Aryan Pandey</title>
 <meta name="description" content="A cart-and-pole inverted pendulum that swings itself up and balances with LQR control: ESP32-S3, TMC5160, a 10,000-count encoder and a custom PCB — Aryan Pandey.">
 
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="theme-color" content="#dde8f5">
+
+<!-- Link previews (iMessage, WhatsApp, LinkedIn, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aryan Pandey">
+<meta property="og:title" content="Inverted Pendulum — Aryan Pandey">
+<meta property="og:description" content="A cart-and-pole inverted pendulum that swings itself up and balances with LQR control: ESP32-S3, TMC5160, a 10,000-count encoder and a custom PCB — Aryan Pandey.">
+<meta property="og:url" content="https://pandeyaryan.com/projects/project-6.html">
+<meta property="og:image" content="https://pandeyaryan.com/images/pendulum-lineart-source.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pandeyaryan.com/projects/project-6.html">
+
 <link rel="stylesheet" href="../css/style.css">
 <script>document.documentElement.className += ' js';</script>
 </head>
@@ -98,12 +113,12 @@
       <div class="media-stack media-stack--two">
         <figure class="reveal">
           <video src="../videos/pend-swingup-catch.mp4" poster="../images/pend-swingup-catch-poster.jpg" width="1280" height="720"
-                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the pendulum swinging up from hanging and being caught upright"></video>
+                 muted loop playsinline preload="none" data-autoplay aria-label="Video of the pendulum swinging up from hanging and being caught upright"></video>
           <figcaption class="media-caption">Swinging up from hanging and catching it at the top.</figcaption>
         </figure>
         <figure class="reveal">
           <video src="../videos/pend-push-test.mp4" poster="../images/pend-push-test-poster.jpg" width="1280" height="720"
-                 autoplay muted loop playsinline preload="metadata" aria-label="Video of a finger pushing the balanced pendulum and the cart recovering it"></video>
+                 muted loop playsinline preload="none" data-autoplay aria-label="Video of a finger pushing the balanced pendulum and the cart recovering it"></video>
           <figcaption class="media-caption">Recovering from a push.</figcaption>
         </figure>
       </div>
@@ -133,12 +148,12 @@
 
       <div class="media-stack media-stack--two">
         <figure class="reveal">
-          <img src="../images/pend-pcb.png" alt="KiCad layout of the custom PCB: ESP32-S3 headers, TMC5160 driver socket, encoder terminal and motor connector" width="968" height="702">
+          <img src="../images/pend-pcb.png" alt="KiCad layout of the custom PCB: ESP32-S3 headers, TMC5160 driver socket, encoder terminal and motor connector" width="968" height="702" loading="lazy" decoding="async">
           <figcaption class="media-caption">The PCB in KiCad.</figcaption>
         </figure>
         <figure class="reveal">
           <video src="../videos/pend-balance.mp4" poster="../images/pend-balance-poster.jpg" width="1280" height="720"
-                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the pendulum balancing while the cart makes small corrections"></video>
+                 muted loop playsinline preload="none" data-autoplay aria-label="Video of the pendulum balancing while the cart makes small corrections"></video>
           <figcaption class="media-caption">Balancing: the cart makes constant small corrections.</figcaption>
         </figure>
       </div>
@@ -238,11 +253,11 @@
       <div class="media-stack media-stack--two">
         <figure class="reveal">
           <video src="../videos/pend-swingup.mp4" poster="../images/pend-swingup-poster.jpg" width="1280" height="720"
-                 autoplay muted loop playsinline preload="metadata" aria-label="Video of the pendulum swinging higher with each pass of the cart"></video>
+                 muted loop playsinline preload="none" data-autoplay aria-label="Video of the pendulum swinging higher with each pass of the cart"></video>
           <figcaption class="media-caption">Pumping energy in, a little more each swing.</figcaption>
         </figure>
         <figure class="reveal">
-          <img src="../images/pendulum-lineart-cutout.png" alt="Line sketch of the inverted pendulum rig" width="1679" height="993">
+          <img src="../images/pendulum-lineart-cutout.png" alt="Line sketch of the inverted pendulum rig" width="1679" height="993" loading="lazy" decoding="async">
           <figcaption class="media-caption">The rig, as plotted on the home page.</figcaption>
         </figure>
       </div>
@@ -289,12 +304,16 @@
           and recovers from pushes, and it switches itself off if it&rsquo;s
           knocked too far to save.
         </p>
-        <p>
-          I worked from a published cart-pole model, and used an open-source
-          ESP32 and TMC5160 cart-pole as a reference while writing the
-          firmware.
-        </p>
       </section>
+
+      <div class="media-stack">
+        <figure class="reveal">
+          <video src="../videos/pend-live-plots.mp4" poster="../images/pend-live-plots-poster.jpg" width="1280" height="720"
+                 muted loop playsinline preload="none" data-autoplay aria-label="Video of the pendulum balancing on its rail, with the laptop behind it plotting the live data"></video>
+          <figcaption class="media-caption">Balancing, with the laptop plotting the live angles behind it.</figcaption>
+        </figure>
+      </div>
+
     </div>
   </article>
 
