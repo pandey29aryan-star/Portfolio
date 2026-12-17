@@ -1581,3 +1581,31 @@ main { display: block; }
   background: rgba(255, 255, 255, 0.45);
 }
 .project-eq code { font-size: 1em; color: var(--c-ink); }
+
+/* =====================================================================
+   Device scaling
+   ===================================================================== */
+
+/* Big monitors: scale everything (it's all in rem) so text isn't lost on the screen */
+@media (min-width: 1800px) { html { font-size: 112.5%; } }
+@media (min-width: 2300px) { html { font-size: 125%; } }
+@media (min-width: 3000px) { html { font-size: 150%; } }
+
+/* Small laptops / landscape tablets: the side-by-side layout with less room */
+@media (min-width: 62em) and (max-width: 80em) {
+  .hero__scroll { display: none; }                 /* would sit on the console */
+  .hero__status { font-size: 1rem; white-space: nowrap; }
+  .hero__stats { font-size: 1rem; gap: var(--space-s) 1.5rem; }
+  .hero__stat-num { font-size: clamp(2rem, 3vw, 2.5rem); }
+  .gcode-console { width: min(30rem, 44vw); }
+  .hero__titleblock { font-size: 0.9375rem; }
+}
+
+/* Phones */
+@media (max-width: 36em) {
+  .hero__eyebrow { font-size: 0.875rem; letter-spacing: 0.1em; }
+  .hero__stats { font-size: 0.9375rem; gap: var(--space-s) 1rem; }
+  .hero__status { font-size: 1rem; text-align: left; line-height: 1.35; }
+  .project-meta__item dt,
+  .back-link { font-size: 0.9375rem; }
+}
